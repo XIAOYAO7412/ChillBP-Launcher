@@ -1,0 +1,54 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="ChillBP   ·   模型启动器    0.0.2" Width="944" Height="672" WindowStartupLocation="CenterScreen" Background="#101622" FontFamily="Microsoft YaHei UI" Foreground="#EFF5FF" FontSize="14" AllowDrop="True">
+ <Window.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Foreground" Value="#E2ECFF"/><Setter Property="Background" Value="#28344B"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="15,9"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}" x:Name="b"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.83"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.63"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.42"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ListBoxItem"><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+  <Border Name="frame" Padding="11,9" Margin="0,1" Background="Transparent" CornerRadius="6"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions><Ellipse Name="dot" Width="7" Height="7" Fill="#51627E" HorizontalAlignment="Left"/><TextBlock Grid.Column="1" Text="{Binding}" Foreground="#DBE5F5" TextTrimming="CharacterEllipsis" ToolTip="{Binding}"/></Grid></Border>
+  <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="Background" Value="#202D44"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="frame" Property="Background" Value="#23434F"/><Setter TargetName="dot" Property="Fill" Value="#7FF5DA"/></Trigger></ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform"><Grid Width="918" Height="618"><Grid Margin="22,12,22,18">
+ <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
+ <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Background="#8CE7D6" CornerRadius="10" Width="40" Height="40"><Path Fill="#122838" Stretch="Uniform" Margin="8" Data="M0,19 L12,0 L24,19 L17,19 L12,11 L7,19 Z M9,21 L15,21 L12,26 Z"/></Border>
+ <TextBlock Margin="12,0,12,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold" FontSize="27">ChillBP</TextBlock><TextBlock VerticalAlignment="Center" Foreground="#A2B1CB" FontSize="14">模型启动器   /   0.0.2     ·     插件 1.4.1</TextBlock></StackPanel>
+ <TextBlock Name="state" Foreground="#92E6D1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+ <Grid Grid.Row="1" Margin="0,7,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="342"/><ColumnDefinition Width="20"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <Border CornerRadius="16" Background="#1E2C42" ClipToBounds="True"><Grid>
+ <Border CornerRadius="16"><Border.Background><RadialGradientBrush Center="0.48,0.35" RadiusX="0.81" RadiusY="0.79"><GradientStop Color="#617A9C"/><GradientStop Color="#223755" Offset="0.73"/><GradientStop Color="#1B273C" Offset="1"/></RadialGradientBrush></Border.Background></Border>
+ <Ellipse Width="288" Height="288" Margin="0,40,0,0" VerticalAlignment="Top" Stroke="#37C5F4FF"/>
+ <Ellipse Width="264" Height="264" Margin="0,52,0,0" VerticalAlignment="Top" Stroke="#24C5F4FF"/>
+ <StackPanel Name="emptyHint" VerticalAlignment="Center" HorizontalAlignment="Center">
+  <Path Width="58" Height="60" Stretch="Uniform" Stroke="#98EDDF" StrokeThickness="2" Data="M 0,15 L 27,0 L 54,15 L 54,45 L 27,60 L 0,45 Z M 0,15 L 27,30 L 54,15 M 27,30 L 27,60"/>
+  <TextBlock Text="等待导入" FontWeight="SemiBold" FontSize="19" Margin="0,20,0,7" HorizontalAlignment="Center"/>
+  <TextBlock Text="选择或拖入你的 .blend 文件" FontSize="13" Foreground="#BED1EB"/>
+ </StackPanel>
+ <Image Name="face" RenderOptions.BitmapScalingMode="HighQuality" Stretch="Uniform" VerticalAlignment="Bottom" Margin="0,0,0,23"/>
+ <TextBlock Text="模型预览" Margin="17,12" Foreground="#DFEBFA" VerticalAlignment="Top" FontSize="13"/>
+ <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,9,12,0"><Button Name="left" Content="↶" FontSize="17" Padding="10,2"/><Button Name="right" Content="↷" FontSize="17" Margin="6,0,0,0" Padding="10,2"/></StackPanel>
+ <Border CornerRadius="0,0,15,15" Background="#F219263A" VerticalAlignment="Bottom" Padding="14,10"><StackPanel><TextBlock Name="stats" FontSize="14" FontWeight="Bold" Foreground="#FAFCFF"/><TextBlock Name="motion" FontSize="12" Margin="0,5,0,0" Foreground="#A7BAD3"/></StackPanel></Border>
+ </Grid></Border>
+ <Grid Grid.Column="2" Name="panel"><Grid.RowDefinitions><RowDefinition Height="111"/><RowDefinition Height="44"/><RowDefinition Height="139"/><RowDefinition Height="52"/><RowDefinition Height="38"/><RowDefinition Height="38"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+ <Button Name="import" Background="#1C3041" Padding="0"><Grid Width="498" Height="100">
+ <Rectangle RadiusX="9" RadiusY="9" Stroke="#6487A3" StrokeDashArray="5 4" Margin="2"/>
+ <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock FontWeight="SemiBold" FontSize="18" Foreground="#98EDDF" HorizontalAlignment="Center">＋  选择或拖入 .blend 模型</TextBlock><TextBlock FontSize="13" Margin="0,8,0,0" Foreground="#B1C1D8">BP Character Studio 导出文件   ·   Blender 4.4.x</TextBlock></StackPanel></Grid></Button>
+ <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="模型库" FontSize="16" FontWeight="Bold"/>
+ <Button Name="feedback" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,145,0" Content="打包反馈" FontSize="12" Padding="10,4"/>
+ <Button Name="library" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Content="打开模型文件夹  ↗" FontSize="12" Foreground="#A8C6DC" Background="#101622" Padding="7,4"/>
+ <ListBox Name="models" Grid.Row="2" Padding="5" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="#171F30" BorderThickness="0"/>
+ <Grid Grid.Row="3" Margin="0,8,0,1"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="127"/></Grid.ColumnDefinitions>
+ <Button Name="apply" Content="应用选中模型" FontWeight="Bold" Background="#8DE9D6" Foreground="#0E2833"/><Button Name="restore" Grid.Column="1" Margin="9,0,0,0" Content="还原原版"/></Grid>
+ <DockPanel Grid.Row="4" Margin="0,7,0,1"><Button DockPanel.Dock="Right" Name="chooseBL" FontSize="12" Content="更改" Padding="9,3"/><TextBlock Text="Blender" Foreground="#B6C6DC" Width="70" VerticalAlignment="Center"/><TextBlock Name="blender" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="#9CACC4" VerticalAlignment="Center"/></DockPanel>
+ <DockPanel Grid.Row="5" Margin="0,7,0,1"><Button DockPanel.Dock="Right" Name="chooseGame" FontSize="12" Content="更改" Padding="9,3"/><TextBlock Text="游戏目录" Foreground="#B6C6DC" Width="70" VerticalAlignment="Center"/><TextBlock Name="game" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="#9CACC4" VerticalAlignment="Center"/></DockPanel>
+ <CheckBox Name="auto" Grid.Row="6" VerticalContentAlignment="Center" VerticalAlignment="Center" Foreground="#BCD0E9" FontSize="13" Content="导入完成后自动应用（游戏运行中只导入）" IsChecked="False"/>
+ </Grid></Grid>
+ <Grid Grid.Row="2" Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="194"/></Grid.ColumnDefinitions><StackPanel VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Name="status" TextWrapping="Wrap" FontSize="13" Foreground="#BECDE0"/><ProgressBar Name="progress" Visibility="Collapsed" Height="4" Margin="0,7,0,0" Foreground="#8DE9D6" Background="#253149" BorderThickness="0"/></StackPanel>
+ <Button Grid.Column="1" Name="play" Content="▶   从 Steam 启动" FontWeight="Bold" Background="#354E78"/></Grid>
+ </Grid></Grid></Viewbox>
+</Window>
+
+
