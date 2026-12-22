@@ -1,0 +1,11 @@
+*
+!/.gitignore
+!/README.md
+!/build.ps1
+!/Source/
+!/Source/*.cs
+!/Source/*.py
+!/Source/Main.xaml
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/bug_report.yml
