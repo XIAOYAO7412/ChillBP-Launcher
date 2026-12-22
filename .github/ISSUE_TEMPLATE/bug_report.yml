@@ -1,0 +1,41 @@
+name: 问题反馈
+description: 报告导入、显示、动作或安装问题
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        工单公开可见。请勿上传含 PRIVATE 标记的反馈包、角色模型、存档或完整日志。
+        你可以先在启动器点击「打包反馈」，检查 report.txt 并复制其中的检测结果。
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 问题类型
+      options:
+        - 模型导入
+        - 材质或光照
+        - 动作或表情
+        - 启动器或安装
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 请写明操作步骤、预期结果和实际结果。渲染问题可补充时段与灯光。
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 检测结果
+      description: 粘贴已检查的 report.txt 文本，删除个人信息。
+      render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 隐私检查
+      options:
+        - label: 我已确认内容适合公开，没有附加私人模型或存档。
+          required: true
